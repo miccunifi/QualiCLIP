@@ -1,0 +1,93 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "qualiclip"
+version = "1.0.0"
+description = "Quality-Aware Image-Text Alignment for Opinion-Unaware Image Quality Assessment"
+authors = ["Lorenzo Agnolucci", "Leonardo Galteri", "Marco Bertini"]
+readme = "README.md"
+homepage = "https://github.com/miccunifi/QualiCLIP"
+repository = "https://github.com/miccunifi/QualiCLIP"
+license = "CC-BY-NC-4.0"
+packages = [{include = "clip"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+torch = "2.1.1"
+torchvision = "0.16.1"
+pandas = "2.1.3"
+matplotlib = "3.8.2"
+pyyaml = "6.0.1"
+dotmap = "1.3.30"
+scipy = "1.11.4"
+tqdm = "4.66.1"
+ftfy = "6.1.1"
+regex = "2023.10.3"
+openpyxl = "3.1.2"
+kornia = "0.7.1"
+wandb = "0.16.1"
+einops = "0.7.0"
+scikit-learn = "1.3.2"
+plotly = "5.18.0"
+umap-learn = "0.5.5"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=clip",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Slow tests that take longer to run"
+]
+filterwarnings = [
+    "error",
+    "ignore::UserWarning",
+    "ignore::DeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["clip"]
+omit = [
+    "tests/*",
+    "*/tests/*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/.venv/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
